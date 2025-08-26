@@ -1,0 +1,20 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: aqua;
+}
+
+.app-container{
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-container{
+  flex: 1;
+  padding: 20px;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
