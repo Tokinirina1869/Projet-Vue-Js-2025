@@ -145,8 +145,8 @@ Modification
 }
 .valeur{
   margin-top: 20%;
-  font-size: 35px;
-  color: orangered;
+  font-size: 40px;
+  color: #fff;
   font-weight: bold;
 }
 
@@ -155,7 +155,9 @@ Modification
   margin-top: 50px;
   margin-bottom: 8px;
   font-family: 'Algerian';
-  font-style: italic;
+  font-size: 30px;
+  color: #fff;
+  font-weight: bold;
 }
 .dirige:hover{
   border: none;

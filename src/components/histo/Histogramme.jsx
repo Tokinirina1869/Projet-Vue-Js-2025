@@ -2,7 +2,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import {PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer} from 'recharts';
-// import {BarChart, Bar, XAxis, YAxis, CartesianGrid} from 'recharts';
 
 const HistogramSalaireStats = () => {
   const [stats, setStats] = useState(null);
@@ -27,16 +26,18 @@ const HistogramSalaireStats = () => {
     { name: 'Total ', value: parseFloat(stats.salaire_total) },
   ];
 
-  const colors = ['#36A2EB', '#FF6384', '#4BC0C0'];
+
+  const colors = ['#cd2929ff', '#dbb417ff', '#0cb012ff'];
+
 
   return (
     <div style={{ marginTop: '10%' }} className='row'>
 
       <div className='col-md-12'>
         <h3 style={{ textAlign: 'center' }} className='text-white'>Répartition des Salaires en PieChart</h3>
-        <ResponsiveContainer width="100%" height={350}>
+        <ResponsiveContainer width="100%" height={400}>
           <PieChart>
-            <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={120} fill="#8884d8" label >
+            <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="50%"  outerRadius={window.innerWidth > 768 ? 180 : 120}fill="#8884d8" label >
               {data.map((entry, index) => (
                 <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />
               ))}
@@ -46,24 +47,6 @@ const HistogramSalaireStats = () => {
           </PieChart>
         </ResponsiveContainer>
       </div>
-
-      {/* <div className='col-lg-12'>
-        <h3 style={{ textAlign: 'center' }} className='text-center text-white'>Répartition des salaires en BarChart</h3>
-              <ResponsiveContainer width="80%" height={400}>
-                <BarChart data={data} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="name" stroke="#555" />
-                  <YAxis stroke="#555" domain={[1000, 'dataMax']} tickCount={6} />
-                  <Tooltip />
-                  <Legend />
-                  <Bar dataKey="value" name="Salaire Montant: " barSize={60} >
-                    {data.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />
-                    ))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-      </div> */}
     </div>
   );
 };

@@ -4,13 +4,14 @@ import '../../pages/Style/style.css';
 import { useNavigate } from "react-router-dom";
 
 const Bilan = () => {
-    const [Bilan, setBilan] = useState(null);
+    const [Bilan, setBilan] = useState({salaire_min: 0, salaire_max: 0, salaire_total: 0});
     const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
     useEffect (() => {
         axios.get('http://localhost/vue-js/api/index.php?stats=1')
         .then(res => 
         { 
+            console.log(res.data);
             setBilan(res.data);
             setLoading(false);
         })
@@ -30,15 +31,15 @@ const Bilan = () => {
             </div>
             <div className="row">
                 <div className="col-md-3 bilan">
-                    <h4 className="titre text-center text-white">Salaire Minimal:</h4>
+                    <h4 className="titre text-center">Salaire Minimal:</h4>
                     <p className="text-center valeur">{Bilan.salaire_min} <span>Ar</span></p>
                 </div>
                 <div className="col-md-3 bilan1">
-                    <h4 className="titre text-center text-white">Salaire Maximal:</h4>
+                    <h4 className="titre text-center">Salaire Maximal:</h4>
                     <p className="text-center valeur">{Bilan.salaire_max} <span>Ar</span></p>  
                 </div>
                 <div className="col-md-3 bilan2">
-                    <h4 className="titre text-center text-white">Salaire Total:</h4>
+                    <h4 className="titre text-center">Salaire Total:</h4>
                     <p className="text-center valeur">{Bilan.salaire_total} <span>Ar</span></p>
                 </div>
             </div>

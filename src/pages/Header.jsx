@@ -8,8 +8,8 @@ function Header({ onLogout }) {
   const navigate = useNavigate();
   const handleLogout = () => {
     localStorage.removeItem("auth");
-    onLogout();          // Informe le parent que l'utilisateur est déconnecté
-    navigate("/");  // Redirige vers la page login (ajuste le chemin si besoin)
+    onLogout();         
+    navigate("/a");  
   };
 
   return (

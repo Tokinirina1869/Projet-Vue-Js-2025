@@ -11,6 +11,8 @@ function Liste() {
 
     const saveIcon = renderToStaticMarkup(<FaSave/>)
     const saveIcon1 = renderToStaticMarkup(<FaTimes/>)
+    
+
     useEffect(() => {
         fetchEmployes();
     }, []);
@@ -18,11 +20,29 @@ function Liste() {
     const fetchEmployes = async () => {
         try {
             const response = await axios.get("http://localhost/vue-js/api/index.php");
-            setEmployes(response.data);
+
+            let data = response.data;
+
+            // Si data est une chaîne (parce qu'il y a du texte en plus du JSON)
+            if (typeof data === "string") {
+            // Cherche le premier [ et le dernier ]
+            const jsonPart = data.substring(data.indexOf("["), data.lastIndexOf("]") + 1);
+            data = JSON.parse(jsonPart);
+            }
+
+            setEmployes(data);
         } catch (error) {
             console.error("Erreur Axios :", error);
+            setEmployes([]);
         }
     };
+
+
+    const employesFiltres = employes.filter((emp) =>
+        Object.values(emp).some((val) =>
+            String(val).toLowerCase().includes(searchTerm.toLowerCase())
+        )
+    );
 
     const handleModifierClick = (employe) => {
         Swal.fire({
@@ -148,7 +168,7 @@ function Liste() {
         }).then((result) => {
             if (result.isConfirmed) {
                 axios.delete("http://localhost/vue-js/api/index.php", {
-                    data: { numEmp: employe.numEmp },
+                    data: { numemp: employe.numemp },
                 })
                 .then(() => {
                     Swal.fire({
@@ -169,13 +189,6 @@ function Liste() {
             }
         });
     };
-
-    const employesFiltres = employes.filter((emp) =>
-        Object.values(emp).some((val) =>
-            String(val).toLowerCase().includes(searchTerm.toLowerCase())
-        )
-    );
-
     return (
         <>
 
@@ -204,8 +217,8 @@ function Liste() {
                     <tbody>
                         {employesFiltres.length > 0 ? (
                             employesFiltres.map((employe) => (
-                                <tr key={employe.numEmp}>
-                                    <td>{employe.numEmp}</td>
+                                <tr key={employe.numemp}>
+                                    <td>{employe.numemp}</td>
                                     <td>{employe.nom}</td>
                                     <td>{employe.jour}</td>
                                     <td>{employe.taux}</td>
